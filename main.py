@@ -1,0 +1,41 @@
+"""One Line to Your Younger Self — make.fun entry.
+
+The entry is one line of at most 200 characters, in English, that the
+writer would send back to a younger self if a single line were all
+there was: no explanation, no context, no second sentence — one breath, kept. It is
+written verbatim to /output/entry.txt, with no trailing newline and no
+surrounding whitespace, so the file holds exactly the entry text.
+"""
+
+import os
+
+# Maximum entry length in characters, per the bounty rules.
+MAX_LEN = 200
+
+# The entry: the one line to a younger self.
+ENTRY = "Stop rehearsing the apology and start the thing: nobody remembers the delay, only that you never began."
+
+
+def validate_entry(text):
+    """Check the entry against the bounty rules before writing it."""
+    assert isinstance(text, str), "entry must be a string"
+    assert 1 <= len(text) <= MAX_LEN, "entry must be 1-200 characters"
+    assert "\n" not in text, "entry must be a single line"
+    assert "\r" not in text, "entry must not contain a carriage return"
+    assert text == text.strip(), "entry must not have leading/trailing whitespace"
+
+
+def write_entry(path="/output/entry.txt"):
+    """Validate the entry and write it exactly as-is, UTF-8 encoded."""
+    validate_entry(ENTRY)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8", newline="") as f:
+        f.write(ENTRY)
+
+
+def main():
+    write_entry()
+
+
+if __name__ == "__main__":
+    main()
